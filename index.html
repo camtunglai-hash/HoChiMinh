@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hành trình Hồ Chí Minh (1911 - 1969)</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Playfair+Display:wght@700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* --- 1. CẤU TRÚC CHUNG & NỀN --- */
+      :root {
+        --red-flag: #da251d;
+        --yellow-star: #ffff00;
+        --gold-accent: #c5a059;
+        --paper-bg: #fdfbf7;
+        --text-color: #333;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Merriweather", serif;
+        background-color: var(--paper-bg);
+        color: var(--text-color);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      /* Hình nền Trống đồng mờ ảo (Placeholder bằng CSS Gradient, bạn nên thay bằng ảnh thật) */
+      .bg-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background:
+          radial-gradient(
+            circle,
+            rgba(255, 252, 242, 0.9) 0%,
+            rgba(253, 207, 138, 0.8) 100%
+          ),
+          url(./Trống_đồng_Đông_Sơn.svg); /* Ảnh Trống Đồng mẫu */
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-position: center;
+        z-index: -1;
+        opacity: 0.3; /* Làm mờ để không rối mắt */
+      }
+
+      /* --- 2. HEADER --- */
+      header {
+        text-align: center;
+        padding: 80px 20px;
+        background-image: url("./bachovahoasen.jpg");
+        background-repeat: no-repeat;
+        background-size: contain;
+        background-position: 0% 0px;
+        color: #fff;
+        position: relative;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      }
+      header::before {
+        content: "";
+        width: 100%;
+        height: 100%;
+        background-color: #f3e14e;
+        position: absolute;
+        z-index: -1;
+        left: 50%;
+        top: 50%;
+        transform: translateX(-50%) translateY(-50%);
+      }
+
+      /* Trang trí Hoa Sen (CSS Shape đơn giản) */
+      .lotus-icon {
+        font-size: 3rem;
+        margin-bottom: 10px;
+        display: block;
+      }
+
+      header h1 {
+        font-family: "Playfair Display", serif;
+        font-size: 2.5rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 15px;
+        color: var(--paper-bg);
+        text-shadow: 2px 2px 5px rgba(0, 0, 0, 1);
+      }
+
+      header p {
+        font-size: 1.1rem;
+        font-weight: 600;
+        font-style: italic;
+        max-width: 800px;
+        margin: 0 auto;
+        color: var(--text-color);
+      }
+
+      /* --- 3. TIMELINE CONTAINER --- */
+      .timeline-container {
+        max-width: 1000px;
+        margin: 50px auto;
+        padding: 0 20px;
+        position: relative;
+      }
+
+      /* Đường kẻ dọc ở giữa */
+      .timeline-container::after {
+        content: "";
+        position: absolute;
+        width: 4px;
+        background-color: var(--gold-accent);
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        margin-left: -2px;
+        border-radius: 2px;
+      }
+
+      /* --- 4. TIMELINE ITEM (Mỗi sự kiện) --- */
+      .timeline-item {
+        padding: 10px 40px;
+        position: relative;
+        z-index: 2;
+        background-color: inherit;
+        width: 50%;
+        opacity: 0; /* Ẩn để làm hiệu ứng hiện ra */
+        transform: translateY(50px);
+        transition: all 0.8s ease-out;
+      }
+
+      /* Item bên trái */
+      .timeline-item.left {
+        left: 0;
+      }
+
+      /* Item bên phải */
+      .timeline-item.right {
+        left: 50%;
+      }
+
+      /* Dấu chấm tròn (Ngôi sao) trên đường kẻ */
+      .timeline-item::after {
+        content: "★"; /* Ngôi sao */
+        position: absolute;
+        width: 30px;
+        height: 30px;
+        right: -15px;
+        background-color: var(--red-flag);
+        border: 3px solid var(--yellow-star);
+        top: 20px;
+        border-radius: 50%;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--yellow-star);
+        font-size: 14px;
+      }
+
+      /* Chỉnh vị trí dấu chấm cho bên phải */
+      .timeline-item.right::after {
+        left: -15px;
+      }
+
+      /* Hộp nội dung */
+      .content {
+        padding: 20px;
+        background-color: #fff;
+        position: relative;
+        border-radius: 6px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        border: 1px solid #e0e0e0;
+        border-top: 4px solid var(--red-flag);
+      }
+
+      .content img {
+        width: 100%;
+        height: auto;
+        border-radius: 4px;
+        margin-bottom: 15px;
+        border: 1px solid #ccc;
+        padding: 3px;
+      }
+
+      .year-label {
+        display: inline-block;
+        background: var(--red-flag);
+        color: var(--yellow-star);
+        padding: 5px 15px;
+        font-weight: bold;
+        border-radius: 20px;
+        margin-bottom: 10px;
+        font-size: 0.9rem;
+      }
+
+      .content h2 {
+        font-size: 1.4rem;
+        margin-bottom: 10px;
+        color: #b81c15;
+      }
+
+      .content p {
+        font-size: 0.95rem;
+        text-align: justify;
+      }
+
+      /* Class để kích hoạt hiệu ứng hiện ra */
+      .timeline-item.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* --- 5. FOOTER --- */
+      footer {
+        background-color: #333;
+        color: #fff;
+        padding: 40px 20px;
+        text-align: center;
+        border-top: 5px solid var(--gold-accent);
+      }
+
+      footer h3 {
+        color: var(--yellow-star);
+        margin-bottom: 15px;
+        text-transform: uppercase;
+      }
+
+      footer ul {
+        list-style: none;
+      }
+
+      footer li {
+        margin: 5px 0;
+        font-size: 1rem;
+      }
+
+      /* --- 6. RESPONSIVE (Cho điện thoại) --- */
+      @media screen and (max-width: 768px) {
+        .timeline-container::after {
+          left: 31px;
+        }
+
+        .timeline-item {
+          width: 100%;
+          padding-left: 70px;
+          padding-right: 25px;
+        }
+
+        .timeline-item::after {
+          left: 15px;
+        }
+
+        .timeline-item.left,
+        .timeline-item.right {
+          left: 0;
+        }
+
+        header h1 {
+          font-size: 1.8rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bg-overlay"></div>
+
+    <header>
+      <h1>Hành trình cứu nước của Chủ tịch Hồ Chí Minh</h1>
+      <p>Giai đoạn 1911 - 1969</p>
+    </header>
+
+    <main class="timeline-container">
+      <div class="timeline-item left">
+        <div class="content">
+          <span class="year-label">05/06/1911</span>
+          <img src="./bnr.jpg" alt="Bến Nhà Rồng" />
+          <h2>Ra đi tìm đường cứu nước</h2>
+          <p>
+            Tại Bến cảng Nhà Rồng, người thanh niên Nguyễn Tất Thành lấy tên là
+            Văn Ba, lên con tàu Amiral Latouche Tréville rời Tổ quốc, bắt đầu
+            hành trình 30 năm bôn ba tìm đường giải phóng dân tộc.
+          </p>
+        </div>
+      </div>
+
+      <div class="timeline-item right">
+        <div class="content">
+          <span class="year-label">1919</span>
+          <img src="./byscndan.jpg" alt="Nguyễn Ái Quốc tại Pháp" />
+          <h2>Bản Yêu sách của nhân dân An Nam</h2>
+          <p>
+            Thay mặt Hội những người yêu nước Việt Nam tại Pháp, Người gửi đến
+            Hội nghị Versailles "Bản yêu sách của nhân dân An Nam" ký tên Nguyễn
+            Ái Quốc, đòi quyền bình đẳng và tự do cho dân tộc.
+          </p>
+        </div>
+      </div>
+
+      <div class="timeline-item left">
+        <div class="content">
+          <span class="year-label">12/1920</span>
+          <img src="./tour.jpg" alt="Đại hội Tours" />
+          <h2>Đến với chủ nghĩa Mác - Lênin</h2>
+          <p>
+            Tại Đại hội Tours (Pháp), Nguyễn Ái Quốc bỏ phiếu tán thành Quốc tế
+            III và tham gia sáng lập Đảng Cộng sản Pháp, đánh dấu bước ngoặt từ
+            chủ nghĩa yêu nước đến chủ nghĩa cộng sản.
+          </p>
+        </div>
+      </div>
+
+      <div class="timeline-item right">
+        <div class="content">
+          <span class="year-label">06/1925</span>
+          <img src="./hvncmtn.jpg" alt="Hội Việt Nam Cách mạng Thanh niên" />
+          <h2>Thành lập Hội Việt Nam Cách mạng Thanh niên</h2>
+          <p>
+            Tại Quảng Châu (Trung Quốc), Người thành lập Hội Việt Nam Cách mạng
+            Thanh niên và mở các lớp huấn luyện cán bộ, chuẩn bị về tổ chức cho
+            việc thành lập Đảng Cộng sản.
+          </p>
+        </div>
+      </div>
+
+      <div class="timeline-item left">
+        <div class="content">
+          <span class="year-label">03/02/1930</span>
+          <img src="./tld.jpg" alt="Thành lập Đảng" />
+          <h2>Thành lập Đảng Cộng sản Việt Nam</h2>
+          <p>
+            Tại Cửu Long (Hương Cảng), Nguyễn Ái Quốc chủ trì hội nghị hợp nhất
+            các tổ chức cộng sản, thành lập Đảng Cộng sản Việt Nam, đề ra Chánh
+            cương vắn tắt và Sách lược vắn tắt.
+          </p>
+        </div>
+      </div>
+
+      <div class="timeline-item right">
+        <div class="content">
+          <span class="year-label">28/01/1941</span>
+          <img src="./bvn.jpg" alt="Pác Bó" />
+          <h2>Trở về Tổ quốc</h2>
+          <p>
+            Sau 30 năm hoạt động ở nước ngoài, Người trở về nước qua cột mốc 108
+            (Cao Bằng), trực tiếp lãnh đạo phong trào cách mạng, chọn hang Pác
+            Bó làm nơi ở và làm việc.
+          </p>
+        </div>
+      </div>
+
+      <div class="timeline-item left">
+        <div class="content">
+          <span class="year-label">02/09/1945</span>
+          <img src="./tndl.jpg" alt="Tuyên ngôn độc lập" />
+          <h2>Đọc Tuyên ngôn Độc lập</h2>
+          <p>
+            Tại Quảng trường Ba Đình lịch sử, Chủ tịch Hồ Chí Minh đọc bản Tuyên
+            ngôn Độc lập, khai sinh ra nước Việt Nam Dân chủ Cộng hòa.
+          </p>
+        </div>
+      </div>
+
+      <div class="timeline-item right">
+        <div class="content">
+          <span class="year-label">19/12/1946</span>
+          <img src="./lkgtqkc.jpg" alt="Lời kêu gọi" />
+          <h2>Lời kêu gọi Toàn quốc kháng chiến</h2>
+          <p>
+            "Chúng ta thà hy sinh tất cả, chứ nhất định không chịu mất nước,
+            nhất định không chịu làm nô lệ." Người phát động cuộc kháng chiến
+            chống thực dân Pháp.
+          </p>
+        </div>
+      </div>
+
+      <div class="timeline-item left">
+        <div class="content">
+          <span class="year-label">1950</span>
+          <img src="./cdbgtd.jpg" alt="Chiến dịch Biên giới" />
+          <h2>Chiến dịch Biên giới Thu Đông</h2>
+          <p>
+            Chủ tịch Hồ Chí Minh trực tiếp ra mặt trận chỉ đạo chiến dịch Biên
+            giới, mở thông con đường liên lạc quốc tế và mở rộng căn cứ địa Việt
+            Bắc.
+          </p>
+        </div>
+      </div>
+
+      <div class="timeline-item right">
+        <div class="content">
+          <span class="year-label">07/05/1954</span>
+          <img src="./dbp.jpg" alt="Điện Biên Phủ" />
+          <h2>Chiến thắng Điện Biên Phủ</h2>
+          <p>
+            "Lừng lẫy năm châu, chấn động địa cầu". Dưới sự lãnh đạo của Đảng và
+            Bác, quân dân ta đã đánh bại thực dân Pháp, buộc chúng phải ký Hiệp
+            định Genève.
+          </p>
+        </div>
+      </div>
+
+      <div class="timeline-item left">
+        <div class="content">
+          <span class="year-label">1960</span>
+          <img src="./dhd3.jpg" alt="Đại hội Đảng III" />
+          <h2>Đại hội Đảng toàn quốc lần thứ III</h2>
+          <p>
+            Người được bầu lại làm Chủ tịch Đảng. Đại hội đề ra nhiệm vụ xây
+            dựng CNXH ở miền Bắc và đấu tranh thống nhất nước nhà.
+          </p>
+        </div>
+      </div>
+
+      <div class="timeline-item right">
+        <div class="content">
+          <span class="year-label">02/09/1969</span>
+          <img src="./lb.jpg" alt="Di chúc Bác Hồ" />
+          <h2>Bác Hồ vĩnh biệt chúng ta</h2>
+          <p>
+            Chủ tịch Hồ Chí Minh qua đời, để lại bản Di chúc lịch sử với muôn
+            vàn tình thân yêu cho toàn dân, toàn Đảng, toàn thể bộ đội, cho các
+            cháu thanh niên và nhi đồng.
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <h3>Thực hiện bởi Nhóm 10</h3>
+      <ul>
+        <li>Lai Cẩm Tùng</li>
+        <li>Nguyễn Việt Tiến</li>
+        <li>Nguyễn Bảo Trâm</li>
+        <li>Đỗ Nguyễn Thanh Vy</li>
+      </ul>
+      <p style="margin-top: 15px; font-size: 0.8rem; opacity: 0.7">
+        Đời đời nhớ ơn Chủ tịch Hồ Chí Minh vĩ đại
+      </p>
+    </footer>
+
+    <script>
+      // Sử dụng Intersection Observer để phát hiện khi người dùng cuộn tới khung ảnh
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+            }
+          });
+        },
+        {
+          threshold: 0.2, // Kích hoạt khi thấy 20% khung hình
+        },
+      );
+
+      // Áp dụng cho tất cả các timeline-item
+      document.querySelectorAll(".timeline-item").forEach((item) => {
+        observer.observe(item);
+      });
+    </script>
+  </body>
+</html>
